@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gmoji - Scan to Play</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .qr-container {
+        background: white;
+        width: 90%;
+        max-width: 600px;
+        padding: 40px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .qr-container img {
+        width: 100%;
+        max-width: 420px;
+        margin: 20px 0;
+        border-radius: 12px;
+    }
+    .join-url {
+        font-family: monospace;
+        font-size: 16px;
+        color: #555;
+        word-break: break-all;
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
+    .print-btn {
+        margin-top: 20px;
+    }
+    @media print {
+        body { background: white; }
+        .print-btn { display: none; }
+        .qr-container { box-shadow: none; }
+    }
+</style>
+</head>
+<body>
+
+<div class="qr-container">
+    <h1>🎮 Scan to Play Gmoji!</h1>
+    <p class="subtitle">Decode the emojis. Race the other team.</p>
+
+    <img src="/qr" alt="Scan to join Gmoji">
+
+    <p>Or type this into your phone's browser:</p>
+    <div class="join-url" id="joinUrl">loading...</div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print This Page</button>
+</div>
+
+<script>
+    fetch("/join-url")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("joinUrl").textContent = data.url;
+        })
+        .catch(() => {
+            document.getElementById("joinUrl").textContent = "Could not load URL";
+        });
+</script>
+
+</body>
+</html>

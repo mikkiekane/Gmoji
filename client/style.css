@@ -1,0 +1,348 @@
+/* ========================== GLOBAL ========================== */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #4285F4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* ========================== MAIN CONTAINER ========================== */
+.container,
+.game-container {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    position: relative;
+    transition: background 0.3s ease;
+    margin-top: 6vh;
+}
+
+/* ========================== TEXT ========================== */
+h1 { margin-top: 0; font-size: 35px; }
+h2 { margin: 15px 0; }
+h3 { margin: 10px; }
+p { font-size: 18px; }
+.subtitle { color: gray; margin-bottom: 25px; }
+
+/* ========================== INPUT ========================== */
+input {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 15px;
+    outline: none;
+    user-select: text;
+    touch-action: manipulation;
+}
+
+input:focus { border: 2px solid #4285F4; }
+
+/* ========================== BUTTONS ========================== */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background: #4285F4;
+    color: white;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover { opacity: 0.85; }
+button:active { transform: scale(0.98); }
+
+/* ========================== GAME SCREEN ========================== */
+.emoji {
+    font-size: 70px;
+    margin: 15px 0;
+    word-wrap: break-word;
+}
+
+/* Question screen: intentionally tight spacing so the input + Submit
+   button stay reachable above the on-screen keyboard on phones. */
+.question-screen {
+    padding-top: 45px; /* room for the timer badge */
+}
+
+.question-screen h3.level-label {
+    margin: 0 0 5px 0;
+    color: #888;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.question-screen .emoji {
+    font-size: 60px;
+    margin: 10px 0;
+}
+
+.question-screen input {
+    margin-top: 8px;
+}
+
+.question-screen button {
+    margin-top: 8px;
+}
+
+#suggestion {
+    margin-top: 10px;
+    min-height: 25px;
+}
+
+.suggestion-bubble {
+    display: inline-block;
+    background: #FFF3CD;
+    color: #856404;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #FFE69C;
+}
+
+/* Timer badge - pinned to the top corner per spec */
+.timer-badge {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.timer-badge.panic {
+    color: #E53935;
+    animation: pulse 0.6s infinite;
+}
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+/* Waiting room pulsing text */
+.pulse {
+    color: #4285F4;
+    font-weight: bold;
+    animation: fadeInOut 1.6s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.35; }
+    50%      { opacity: 1; }
+}
+
+/* Countdown 3-2-1-GO! */
+.countdown h1 {
+    font-size: 90px;
+    color: #4285F4;
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    0%   { transform: scale(0.5); opacity: 0; }
+    50%  { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* Wrong answer feedback: shake + red flash, no popup */
+.shake {
+    animation: shake 0.4s;
+    border: 2px solid #E53935 !important;
+    background: #FFEBEE;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-10px); }
+    40%      { transform: translateX(10px); }
+    60%      { transform: translateX(-8px); }
+    80%      { transform: translateX(8px); }
+}
+
+/* Time's up flash */
+.timeup-flash {
+    color: #E53935;
+    animation: flash 0.5s 2;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+}
+
+/* Level-up warning screen (before a new difficulty starts) */
+.level-up-screen {
+    background: #FBBC05;
+}
+
+.level-up-screen h1 {
+    margin: 5px 0;
+}
+
+.level-up-label {
+    font-size: 44px;
+    letter-spacing: 2px;
+}
+
+/* Trivia-type question prompt (used instead of .emoji for text questions) */
+.trivia-question {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.question-screen .trivia-question {
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+/* Secondary button style, used for "Claim My Prize" next to the primary
+   "Play Bonus Round" button */
+.secondary-btn {
+    background: white;
+    color: #4285F4;
+    border: 2px solid #4285F4 !important;
+}
+
+.warning-line {
+    color: #E53935;
+    font-weight: bold;
+    font-size: 15px;
+    background: #FFEBEE;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* Round result screens */
+.result-win {
+    background: #34A853;
+    color: white;
+}
+
+.result-lose {
+    background: #E53935;
+    color: white;
+}
+
+/* Final "Activity Complete" screen */
+.final-screen {
+    background: #FBBC05;
+}
+
+.final-screen .cta {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.community-link {
+    display: inline-block;
+    margin-top: 15px;
+    background: #4285F4;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ========================== HOST PAGE ========================== */
+.host-container {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.scoreboard {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.score-box {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    color: white;
+}
+
+.score-box.red { background: #E53935; }
+.score-box.blue { background: #4285F4; }
+
+.qr-link {
+    display: block;
+    text-decoration: none;
+    color: #4285F4;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.qr-thumb {
+    width: 100px;
+    height: 100px;
+    display: block;
+    margin: 0 auto 8px auto;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+#players {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 80px;
+}
+
+#players p { margin: 8px; font-size: 18px; }
+#status { margin-top: 20px; }
+
+/* ========================== MOBILE ========================== */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+
+    .container,
+    .game-container,
+    .host-container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    h1 { font-size: 30px; }
+    .emoji { font-size: 55px; }
+    .question-screen .emoji { font-size: 48px; margin: 8px 0; }
+    .question-screen { padding-top: 40px; }
+    .trivia-question { font-size: 18px; }
+    .level-up-label { font-size: 32px; }
+    input { font-size: 20px; }
+    button { font-size: 20px; padding: 16px; }
+    .timer-badge { font-size: 20px; top: 8px; right: 10px; }
+}

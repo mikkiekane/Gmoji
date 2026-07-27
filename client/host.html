@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gmoji Host</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="host-container">
+    <h1>🎮 Gmoji Host</h1>
+
+    <div class="scoreboard">
+        <div class="score-box red">🔴 Red <span id="redScore">0</span></div>
+        <div class="score-box blue">🔵 Blue <span id="blueScore">0</span></div>
+    </div>
+
+    <a href="/qr.html" target="_blank" class="qr-link">
+        <img src="/qr" alt="Join QR code" class="qr-thumb">
+        <span>📱 Open full-screen QR page →</span>
+    </a>
+
+    <h2>Connected Teams</h2>
+    <div id="players">Waiting for players...</div>
+
+    <button id="startBtn">🚀 START GAME</button>
+    <button id="stopBtn">🛑 STOP GAME</button>
+
+    <h3 id="status">Waiting...</h3>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "level1": [
+    { "type": "emoji", "emoji": "✉️ 🔴 📥", "answer": "Gmail" },
+    { "type": "emoji", "emoji": "☁️ 📁 💾", "answer": "Google Drive" },
+    { "type": "emoji", "emoji": "▶️ 📺 🟥", "answer": "YouTube" },
+    { "type": "emoji", "emoji": "🗺️ 📍 🚗", "answer": "Google Maps" },
+    { "type": "emoji", "emoji": "📸 🖼️ ☁️", "answer": "Google Photos" }
+  ],
+  "level2": [
+    { "type": "emoji", "emoji": "💬 📹 👔", "answer": "Google Meet" },
+    { "type": "emoji", "emoji": "🗣️ 🌐 🈯", "answer": "Google Translate" },
+    { "type": "emoji", "emoji": "📅 ⏰ 🔔", "answer": "Google Calendar" },
+    { "type": "emoji", "emoji": "📊 📈 📉", "answer": "Google Sheets" },
+    { "type": "emoji", "emoji": "☁️ 🟦 ⚙️", "answer": "Google Cloud" }
+  ],
+  "bonusRound": [
+    { "type": "emoji", "emoji": "♊ ✨ 🧬", "answer": "Gemini" },
+    { "type": "emoji", "emoji": "🔒 🛡️ ☁️", "answer": "Google Cloud Security" },
+    { "type": "emoji", "emoji": "🦋 💙 📱", "answer": "Flutter" },
+    { "type": "emoji", "emoji": "🔥 ⚡ 🟧", "answer": "Firebase" },
+    { "type": "emoji", "emoji": "🌍 🛰️ 🔎", "answer": "Google Earth" },
+    { "type": "emoji", "emoji": "📝 📋 🟣", "answer": "Google Forms" },
+    { "type": "emoji", "emoji": "🔍 🌐 🔴", "answer": "Google Search" },
+    { "type": "emoji", "emoji": "📊 🟧 🖼️", "answer": "Google Slides" },
+    { "type": "emoji", "emoji": "🎧 🎵 🔴", "answer": "YouTube Music" },
+    { "type": "trivia", "question": "What is this year's theme for GDG on Campus – Xavier Ateneo?", "answer": "Build your future with us" },
+    { "type": "trivia", "question": "What is GDGOC Xavier Ateneo's premier anchor hackathon event called?", "answer": "Innovate Hack+" },
+    { "type": "trivia", "question": "Which three core technologies were featured in the Study Jam: \"The Modern Stack\"?", "answer": "Flutter, Firebase, & Gemini AI" }
+  ]
+}
